@@ -24,6 +24,7 @@ I also hoping to look back on my commits to Github and see how far I've develope
 I'll demonstrate how we can use a few commands. 
 
 To check the status of a file (i.e. if a file has been committed or modified) you can use the command `git status`.
+![Screenshot of git status command in pycharm terminal.](Git status.png)
 
 To create a branch of a repository (i.e. you may want to have a production and staging branch when you are working on a project) you can use the command `git branch <name>` + `git switch <name>` OR you can just use the command `git checkout -b <name>`.
 
