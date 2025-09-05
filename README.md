@@ -39,6 +39,13 @@ To add files to a branch you can either use command line or the tools in the IDE
 To add commits with meaningful messages, think about a short concise way to describe the changes you have made to the file. Ideally, you want to describe the changes in a way that anyone can understand(even someone whose just joined you're project).
 
 To open a pull request, ensure you are in the right directory(folder), and then make a `git push` request. 
+<img width="1328" height="611" alt="Image" src="https://github.com/user-attachments/assets/eb19974d-2224-42ac-b1b3-45ceec55413a" />
+
+Opening a pull request, merging and deploying to the main branch:
+
+<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/1204f4b9-d71c-472a-bc8b-6538ea0f5491" />
+<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/2d48cc4a-02a6-49bd-9626-d74363efc680" />
+<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/b9f02f68-3404-447c-873b-61e0709d8ddb" />
 
 
 ### .gitignore files
