@@ -29,6 +29,8 @@ To check the status of a file (i.e. if a file has been committed or modified) yo
 
 To create a branch of a repository (i.e. you may want to have a production and staging branch when you are working on a project) you can use the command `git branch <name>` + `git switch <name>` OR you can just use the command `git checkout -b <name>`.
 
+<img width="1330" height="553" alt="Image" src="https://github.com/user-attachments/assets/cdb1c8e6-ba4d-482b-a39c-541c1eb32903" />
+
 To add files to a branch you can either use command line or the tools in the IDE to create a new file. Once you've created a new file, you will need to: 
 1. `git add`
 2. `git commit -m "detail"`
@@ -47,6 +49,8 @@ Opening a pull request, merging and deploying to the main branch:
 <img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/2d48cc4a-02a6-49bd-9626-d74363efc680" />
 <img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/b9f02f68-3404-447c-873b-61e0709d8ddb" />
 
+Adding files to a branch:
+<img width="1127" height="740" alt="Image" src="https://github.com/user-attachments/assets/00ca29e3-7785-4b00-a89e-192b37cf9a42" />
 
 ### .gitignore files
 A _.gitignore_ is a type of file you use to specify which files you would like to be ignored; these files will not be included in git pushes.
