@@ -26,12 +26,15 @@ I'll demonstrate how we can use a few commands.
 To check the status of a file (i.e. if a file has been committed or modified) you can use the command `git status`.
 ![Screenshot of git status command in pycharm terminal.](Git status.png)
 ![Testing Photo.png](../../Testing%20Photo.png)
+
 To create a branch of a repository (i.e. you may want to have a production and staging branch when you are working on a project) you can use the command `git branch <name>` + `git switch <name>` OR you can just use the command `git checkout -b <name>`.
 
 To add files to a branch you can either use command line or the tools in the IDE to create a new file. Once you've created a new file, you will need to: 
 1. `git add`
 2. `git commit -m "detail"`
 3. `git push`
+
+![alt text](<../images/git push.png>)
 
 To add commits with meaningful messages, think about a short concise way to describe the changes you have made to the file. Ideally, you want to describe the changes in a way that anyone can understand(even someone whose just joined you're project).
 
