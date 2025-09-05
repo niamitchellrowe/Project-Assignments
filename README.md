@@ -36,6 +36,8 @@ To add files to a branch you can either use command line or the tools in the IDE
 
 ![alt text](<../images/git push.png>)
 
+<img width="1328" height="611" alt="Image" src="https://github.com/user-attachments/assets/fed35579-355d-4200-bb46-6c4fe5fcfd91" />
+
 To add commits with meaningful messages, think about a short concise way to describe the changes you have made to the file. Ideally, you want to describe the changes in a way that anyone can understand(even someone whose just joined you're project).
 
 To open a pull request, ensure you are in the right directory(folder), and then make a `git push` request. 
