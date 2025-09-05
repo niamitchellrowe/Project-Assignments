@@ -42,6 +42,8 @@ To add commits with meaningful messages, think about a short concise way to desc
 
 To open a pull request, ensure you are in the right directory(folder), and then make a `git push` request. 
 
+Adding files to a branch:
+<img width="1127" height="740" alt="Image" src="https://github.com/user-attachments/assets/00ca29e3-7785-4b00-a89e-192b37cf9a42" />
 
 ### .gitignore files
 A _.gitignore_ is a type of file you use to specify which files you would like to be ignored; these files will not be included in git pushes.
