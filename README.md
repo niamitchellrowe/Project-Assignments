@@ -29,6 +29,8 @@ To check the status of a file (i.e. if a file has been committed or modified) yo
 
 To create a branch of a repository (i.e. you may want to have a production and staging branch when you are working on a project) you can use the command `git branch <name>` + `git switch <name>` OR you can just use the command `git checkout -b <name>`.
 
+<img width="1330" height="553" alt="Image" src="https://github.com/user-attachments/assets/cdb1c8e6-ba4d-482b-a39c-541c1eb32903" />
+
 To add files to a branch you can either use command line or the tools in the IDE to create a new file. Once you've created a new file, you will need to: 
 1. `git add`
 2. `git commit -m "detail"`
