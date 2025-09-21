@@ -3,6 +3,7 @@
 #Keep modules at the top of the document.
 import requests
 import random
+
 #get users input - debugging info: wrap in int to get the console to work
 ep_finder = int(input("How many episodes of anime would you like to watch? : "))
 
@@ -58,3 +59,5 @@ else:
 
 
 #Save results to a file
+with open("anime_recommendations.txt", "w") as f:
+  f.write(str(result))
