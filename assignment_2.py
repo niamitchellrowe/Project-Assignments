@@ -1,33 +1,60 @@
-#get an input from the user about how many episodes in an anime they want to see
-length = int(input("Enter the length of the anime: "))
+#Anime Finder App - Input the nuber of episodes of anime you'd like to watch and the console will find related titles.
 
-#import packages
+#Keep modules at the top of the document.
 import requests
-from pprint import pp
 import random
+#get users input - debugging info: wrap in int to get the console to work
+ep_finder = int(input("How many episodes of anime would you like to watch? : "))
 
+#Get data from the Jikan API(1) - base url, response, requests
 base_url = "https://api.jikan.moe/v4/anime"
-response = requests.get(base_url)
-recommendations_portal = "https://api.jikan.moe/v4/recommendations/anime"
 
-anime_dict = response.json()
+responses = requests.get(base_url)
+raw_dict = responses.json()
+raw_data = raw_dict['data']
 
-#iterate through the api and pull out the title,number of episode and rank out of 10 whilst converting values to a list
-anime_data = anime_dict['data']
 
-title_list = []
-
-for anime in anime_data:
+#The API contains a lot of data, I only want to extract the anime titles, episode length and rankings.
+#set keys to get only the data i need from the API. I've used for loops to loop through the and create smaller lists.
+titles = []
+for anime in raw_data:
     if anime['titles']:
-        title_list.append(anime['title'])
-        title_list.append(anime['episodes'])
-        title_list.append(anime['score'])
+        titles.append(anime['title'])
 
-#counts the number of entries in the API response that match the users request.
-if length in title_list:
-    if anime['episodes'] != length:
-        clean_list = title_list.pop()
-    count_titles =(len(anime['title']))
-    print(f"{count_titles} anime titles with {length} episodes in the API")
+
+episodes = []
+for anime in raw_data:
+    if anime['episodes']:
+        episodes.append(anime['episodes'])
+
+
+scores = []
+for anime in raw_data:
+    if anime['score']:
+        scores.append(anime['score'])
+
+#Now I'm using comprehension to convert my lists into a list of dictionaries. There was a guide on the geeksforgeeks website.
+a = [{"Title": titles[i], "Episodes": episodes[i], "Score": scores[i]} for i in range(len(episodes))]
+
+
+#I want to look at my list of dictionaries and see if any animes have the requested number of episodes. I will use a for loop in range to search my data.
+
+def search_api(a, ep_finder):
+    result = []
+    for item in a:
+        if ep_finder in item.values():
+            result.append(item)
+            return result
+result = search_api(a, ep_finder)
+print(f"Here's an anime that has {ep_finder} episodes:\n{result}")
+
+random_anime = input("Would you like a random anime? (y/n)")
+
+if random_anime == "y":
+    anime = random.choice(titles)
+    print(anime)
 else:
-    print(f"No animes with {length} episodes found.")
+    print("Search complete")
+
+
+#Save results to a file
