@@ -1,9 +1,12 @@
-# CFG-Assignment 2 
-A folder for all my CFG Degree assignments.
+# CFG-Assignment 3 
+SQL Assignment
 
-# How the console works
-Input a number of episode of anime you want to watch and the console will print out recommendations based on your input.
-You can use numbers like 26, 52 to test the console. You can also try to input a number of eps that may not exist. Data is saved to the anime_reccomendations.txt file.
-
-The console also give the user the option to get a random anime recommendation.
-
+Assignment 3 - I'm helping a candle shop owner get and analyse their data. the store owner wants to understand more about their customers, orders, and products. 
+I've created a database to store the data and created separate tables with primary and foreign keys to normalise the db. 
+I've inserted a table and run some SQL statements to retrieve the data.
+The store owner wanted to identify his top 5 customers based on spend. I've used joins, inbuilt functions 'sum' to see the total amount spent per customer. [I saved the highest_spenders information to a new table so that the shop owner can review this in the future.] I used a limit clasure to retrieve the top 5 customers.
+Next the store owner wanted to reward loyal customers by assigning them different membership tiers based on their spend. I used Alter and update statements to do this. 
+The store owner noticed that stock was getting low, so I created a stored procedure that will flag when quantity is less than 10.
+This made the candle owner think about how much the cheapest item is to restock- I've used the min function to retrieve this data.
+The logistics team reached out and asked for the full names, address and customer notes details so that they could ensure they ship products to customers. I used a concate function to group the first and last name of a customer.
+The marketing team wanted a view of all customers' names. I created a view and used the reverse function to hide any customers who had opted out of marketing communications.
