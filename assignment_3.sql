@@ -192,30 +192,30 @@ ADD COLUMN loyalty VARCHAR(10);
 SELECT * FROM highest_spenders;
 
 
-UPDATE highest_spenders
-SET loyalty = 'Gold'
-WHERE amount_spent > 30.00;
+-- UPDATE highest_spenders
+-- SET loyalty = 'Gold'
+-- WHERE amount_spent > 30.00;
 
-UPDATE highest_spenders
-SET loyalty = 'Silver'
-WHERE amount_spent >=20 AND amount_spent <=29.99;
+-- UPDATE highest_spenders
+-- SET loyalty = 'Silver'
+-- WHERE amount_spent >=20 AND amount_spent <=29.99;
 
-UPDATE highest_spenders
-SET loyalty = 'Bronze'
-WHERE amount_spent <=19;
+-- UPDATE highest_spenders
+-- SET loyalty = 'Bronze'
+-- WHERE amount_spent <=19;
 
 -- querying the table.
 SELECT * FROM highest_spenders;
 
 -- The shop owner wants to see which products are low in stock. If a product has less than 10 quantity it's considered low stock. Below I'm using a stored procedure to retrieve this data.
-DELIMITER $$
-CREATE PROCEDURE get_low_stock()
-BEGIN
-SELECT * 
-FROM products
-WHERE Quantity < 10;
-END $$
-DELIMITER ;
+-- DELIMITER $$
+-- CREATE PROCEDURE get_low_stock()
+-- BEGIN
+-- SELECT * 
+-- FROM products
+-- WHERE Quantity < 10;
+-- END $$
+-- DELIMITER ;
 
 -- CALL get_low_stock()
 
@@ -227,22 +227,22 @@ DELIMITER ;
 
 
 -- The logistics team need to see the full name of the customer,their address details, marketing info and any order notes. I will use an inbuilt function and select statement for this.
-SELECT 
-CONCAT(first_name,' ', last_name) AS full_name,
-address,
-marketing_opt_in,
-o.customer_notes
-FROM customers c
-JOIN orders o
-ON c.customer_id = o.customer_id;
+-- SELECT 
+-- CONCAT(first_name,' ', last_name) AS full_name,
+-- address,
+-- marketing_opt_in,
+-- o.customer_notes
+-- FROM customers c
+-- JOIN orders o
+-- ON c.customer_id = o.customer_id;
 
 -- Lastly the marketing team would like a view of all customer first names.
 -- To protect the discretion of customers that have opted out of marketing i will use an inbuilt function to hide their personal info.
-CREATE VIEW customer_insights AS
-SELECT REVERSE(first_name)
-FROM customers
-WHERE marketing_opt_in != 'True'
-UNION
-SELECT first_name
-FROM customers
-WHERE marketing_opt_in = 'True'
+-- CREATE VIEW customer_insights AS
+-- SELECT REVERSE(first_name)
+-- FROM customers
+-- WHERE marketing_opt_in != 'True'
+-- UNION
+-- SELECT first_name
+-- FROM customers
+-- WHERE marketing_opt_in = 'True'
