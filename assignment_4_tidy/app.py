@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request
+from db_utils import run_select_query_return_results, insert_into_db, delete_record
 
 app = Flask(__name__) #initialise the Flask Application
 
@@ -7,14 +8,17 @@ transactions_data = [{'customer_name': 'Angela Yung', 'payment_method': 'Paypal'
 
 @app.route('/get_transactions', methods= ['GET'])
 def get_transaction():
+    results = run_select_query_return_results("SELECT * FROM transactions_data")
 #return all results from the table and pass a 200 http status code if successful
-    return jsonify(transactions_data), 200
+    return jsonify(results), 200
 
 @app.route('/add_payment_method', methods=['POST'])
 def add_payment_method():
     # new_payment = {'customer_name': 'Susan Luna', 'payment_method': 'Credit Card'}
-    transactions_data.append({'customer_name': 'Susan Luna', 'payment_method': 'Credit Card'})
-    return jsonify({'message': 'success', 'data': transactions_data}), 200
+    # transactions_data.append({'customer_name': 'Susan Luna', 'payment_method': 'Credit Card'})
+    insert_into_db("INSERT INTO transactions_data(customer_name, payment_method) VALUES('{}', '{}');".format("Mary Ann", "Paypal"))
+    results = run_select_query_return_results("SELECT * FROM transactions_data")
+    return jsonify({'message': 'success', 'data': results}), 201
 
 #what to do: check if value exists in list of dictionaries and if it does -replace it with new data
 
@@ -40,8 +44,8 @@ def update_payment_method():
 
         return jsonify({'message':'successful!', 'data': transactions_data}), 201
 
-@app.route('/delete_record', methods=['DELETE'])
-def delete_record():
+@app.route('/delete_record/<payment_method>', methods=['DELETE'])
+def delete_record(payment_method):
     data = request.get_json()
     payment_method = data.get('payment_method')
     for entry in transactions_data:
