@@ -14,35 +14,9 @@ def get_transaction():
 
 @app.route('/add_payment_method', methods=['POST'])
 def add_payment_method():
-    # new_payment = {'customer_name': 'Susan Luna', 'payment_method': 'Credit Card'}
-    # transactions_data.append({'customer_name': 'Susan Luna', 'payment_method': 'Credit Card'})
     insert_into_db("INSERT INTO transactions_data(customer_name, payment_method) VALUES('{}', '{}');".format("Mary Ann", "Paypal"))
     results = run_select_query_return_results("SELECT * FROM transactions_data")
     return jsonify({'message': 'success', 'data': results}), 201
-
-#what to do: check if value exists in list of dictionaries and if it does -replace it with new data
-
-@app.route('/update_payment_method', methods=['PUT'])
-def update_payment_method():
-
-    data = request.get_json()
-    payment_to_update = data.get('payment_method')
-    customer_name = data.get('customer_name')
-
-    payment_method_exists = False
-    for payment in transactions_data:
-        if payment['payment_method'].lower() == payment_to_update.lower():
-            payment_method_exists = True
-
-    if payment_method_exists:
-        for payment in transactions_data:
-            if payment['payment_method'].lower() == payment_to_update.lower():
-                payment['customer_name'] = customer_name
-        return jsonify({'message':'success', 'data': transactions_data}), 200
-    else:
-        transactions_data.append({'customer_name':customer_name, 'payment_method':payment_to_update})
-
-        return jsonify({'message':'successful!', 'data': transactions_data}), 201
 
 @app.route('/delete_record/<payment_method>', methods=['DELETE'])
 def delete_record(payment_method):
