@@ -1,6 +1,6 @@
-USER = "input SQL username here"
-HOST = "input SQL host name here"
-PASSWORD = "input here password here"
+USER = "input SQL workbench username here"
+HOST = "input SQL workbench HOST here"
+PASSWORD = "input SQL workbench password here"
 
 
 

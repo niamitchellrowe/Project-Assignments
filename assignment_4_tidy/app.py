@@ -10,7 +10,7 @@ transactions_data = [{'customer_name': 'Angela Yung', 'payment_method': 'Paypal'
 def get_transaction():
     results = run_select_query_return_results("SELECT * FROM transactions_data")
 #return all results from the table and pass a 200 http status code if successful
-    return jsonify(results), 200
+    return jsonify({'message': 'success', 'data': results}), 200
 
 @app.route('/add_payment_method', methods=['POST'])
 def add_payment_method():
@@ -25,7 +25,7 @@ def delete_record(payment_method):
     for entry in transactions_data:
         if entry['payment_method'].lower() == payment_method.lower():
           transactions_data.remove(entry)
-          return jsonify({'message': 'successfully deleted', 'data' : transactions_data}), 410
+          return jsonify({'message': 'Record successfully deleted', 'data' : transactions_data}), 410
 
     else:
         return jsonify('Error - entry does not exist in the dictionary!'), 404
