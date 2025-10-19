@@ -25,8 +25,17 @@ This API could be useful for store owners that accept digital cash payment.
 #### GET
 The get request retrieves all customer name and payment methods. This is useful if an online store wanted to verify customers and the method they used to pay for goods.
 
+<img width="1438" height="819" alt="Image" src="https://github.com/user-attachments/assets/63ccf9e0-fd26-4a63-bdb1-9def881d6907" />
+
 #### POST
 The post request adds a new record to the DB. The post method takes a name and payment method input and posts the record. You can use postman to review this.
 
+<img width="1424" height="859" alt="Image" src="https://github.com/user-attachments/assets/9cf09439-16c7-4926-87b8-e9aaabf337eb" />
+
 #### DELETE
 The delete request removes a record from the DB. If an ecommerce store wanted to delete lapsed payments they could use the delete request to remove records from the API.
+
+<img width="1424" height="859" alt="Image" src="https://github.com/user-attachments/assets/85adc4b9-573d-46b3-afd8-b243a57f5c45" />
+
+#### Troubleshooting:
+For any issues with the port, adjust line 37 in the main.py file to say post=8080. E.G. `app.run(debug=True,port=8080)`

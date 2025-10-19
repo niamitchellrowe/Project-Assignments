@@ -66,7 +66,7 @@ def delete_record(query):
 if __name__ == '__main__':
     all_results = run_select_query_return_results("SELECT * FROM transactions_data")
     print(all_results)
-    insert_into_db("INSERT INTO transactions_data(customer_name, payment_method) VALUES('{}', '{}');".format("Mary Ann", "Paypal"))
+    insert_into_db("INSERT INTO transactions_data(customer_name, payment_method) VALUES('{}', '{}');".format("Sam Kelly", "Venmo"))
     delete_record("DELETE FROM transactions_data WHERE payment_method = 'PayPal'")
     new_results = run_select_query_return_results("SELECT * FROM transactions_data")
     print(new_results)
