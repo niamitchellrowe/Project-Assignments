@@ -1,63 +1,41 @@
-# CFG-Assignments
-A folder for all my CFG Degree assignments.
+# Assignment 4 : My Ecommerce API
 
-# Introduction
-I've not taken any other CFGDegrees yet. This my first degree, I excited to learn more about Python, Data visualisation and API requests. I hope that by the end of the course I can build exciting applications.
+I decided to make an API similar to the Paypal API for this assignment. My simple API displays customer names and payment method they used to interact with an ecommerce store. 
 
-## Useful Information About Me
-### Skill set
-- **_Digital Marketing_** (Specialism: PPC Ads, but great understanding of how other DM channels work)
-- **_Light Cyber Security Knowledge_** (I love watching scam baiting youtube videos and I completed a Open University Short Course in Cyber Security.)
+This API could be useful for store owners that accept digital cash payment. 
 
-# Github Usuage
-I plan to use Github as a base to keep all of the projects i create during the CFGDegree course.
+## Requirements:
+- mysqlconnector (module)
+- Requests (library)
+- FLask (library)
+- create/update `config.py` file and set up variables USER, HOST AND PASSWORD must be assigned. Use your SQL Workbench details in the file.
 
-I also hoping to look back on my commits to Github and see how far I've developed by my skills by the end of the course.
+## Prerequisites:
+- fork or git pull the repo onto your local computer
+- install the requirements (Minimum Modules: mysqlconnector, requests library, flask). All modules I have on my computer can be found on the requirements.txt file.
 
-# What I've learnt so far:
- Our first lessons covered the basics of using git, such as:
-- git add
-- git commit
-- git push
-- git merge
 
-I'll demonstrate how we can use a few commands. 
+### How to Run the API:
+1. copy and paste the assignment_4.sql script into your sql workbench and run the script
+2. Update the `config.py` file with your SQL Workbench details and save all file on pycharm
+3. re-run the db_utils and app.py files to initiate the program
+4. API results can be seen in the `client_side.py` file or within postman
 
-To check the status of a file (i.e. if a file has been committed or modified) you can use the command `git status`.
 
-<img width="1394" height="650" alt="Image" src="https://github.com/user-attachments/assets/8bd414bc-909c-4a09-a516-6a0cf2caf3e0" />
+#### GET
+The get request retrieves all customer name and payment methods. This is useful if an online store wanted to verify customers and the method they used to pay for goods.
 
-To create a branch of a repository (i.e. you may want to have a production and staging branch when you are working on a project) you can use the command `git branch <name>` + `git switch <name>` OR you can just use the command `git checkout -b <name>`.
+<img width="1438" height="819" alt="Image" src="https://github.com/user-attachments/assets/63ccf9e0-fd26-4a63-bdb1-9def881d6907" />
 
-<img width="1330" height="553" alt="Image" src="https://github.com/user-attachments/assets/cdb1c8e6-ba4d-482b-a39c-541c1eb32903" />
+#### POST
+The post request adds a new record to the DB. The post method takes a name and payment method input and posts the record. You can use postman to review this.
 
-To add files to a branch you can either use command line or the tools in the IDE to create a new file. Once you've created a new file, you will need to: 
-1. `git add`
-2. `git commit -m "detail"`
-3. `git push`
+<img width="1424" height="859" alt="Image" src="https://github.com/user-attachments/assets/9cf09439-16c7-4926-87b8-e9aaabf337eb" />
 
-<img width="1328" height="611" alt="Image" src="https://github.com/user-attachments/assets/fed35579-355d-4200-bb46-6c4fe5fcfd91" />
+#### DELETE
+The delete request removes a record from the DB. If an ecommerce store wanted to delete lapsed payments they could use the delete request to remove records from the API.
 
-To add commits with meaningful messages, think about a short concise way to describe the changes you have made to the file. Ideally, you want to describe the changes in a way that anyone can understand(even someone whose just joined you're project).
+<img width="1424" height="859" alt="Image" src="https://github.com/user-attachments/assets/85adc4b9-573d-46b3-afd8-b243a57f5c45" />
 
-To open a pull request, ensure you are in the right directory(folder), and then make a `git push` request. 
-<img width="1328" height="611" alt="Image" src="https://github.com/user-attachments/assets/eb19974d-2224-42ac-b1b3-45ceec55413a" />
-
-Opening a pull request, merging and deploying to the main branch:
-
-<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/1204f4b9-d71c-472a-bc8b-6538ea0f5491" />
-<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/2d48cc4a-02a6-49bd-9626-d74363efc680" />
-<img width="1127" height="817" alt="Image" src="https://github.com/user-attachments/assets/b9f02f68-3404-447c-873b-61e0709d8ddb" />
-
-Adding files to a branch:
-<img width="1127" height="740" alt="Image" src="https://github.com/user-attachments/assets/00ca29e3-7785-4b00-a89e-192b37cf9a42" />
-
-### .gitignore files
-A _.gitignore_ is a type of file you use to specify which files you would like to be ignored; these files will not be included in git pushes.
- - You may want to use a gitignore file to prevent you .env file from being sent to your repository. 
-
-<img width="1330" height="553" alt="Image" src="https://github.com/user-attachments/assets/129b8eb7-4700-4b60-a6b2-ba420594ef78" />
-
-### requirements.txt
-A _requirements.txt_ is a file that lists the libraries / software a user should have on their computer to ensure that they can successfully use your application.
- - If you use libraries like numpy in your application, you would list this in your requirements file to let users know they need to download this client library to prevent any errors when running your app.
+#### Troubleshooting:
+For any issues with the port, adjust line 37 in the main.py file to say post=8080. E.G. `app.run(debug=True,port=8080)`
