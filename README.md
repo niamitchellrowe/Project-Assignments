@@ -1,4 +1,4 @@
-# CFG-Assignment 2 
+# Project-Assignment 2 
 A folder for all my CFG Degree assignments.
 
 # How the console works
