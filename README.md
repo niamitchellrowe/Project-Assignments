@@ -1,4 +1,4 @@
-# CFG-Assignment 3 
+# Project-Assignment 3 
 SQL Assignment
 
 Assignment 3 - I'm helping a candle shop owner get and analyse their data. the store owner wants to understand more about their customers, orders, and products. 
